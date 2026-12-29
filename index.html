@@ -4,343 +4,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CreatorMind AI | All-in-One AI Platform</title>
-
+<title>CreatorMind AI</title>
 <style>
-:root {
-  --bg:#080d19;
-  --panel:#101a2d;
-  --panel2:#14213a;
-  --blue:#287bff;
-  --purple:#8757ff;
-  --text:#f4f7ff;
-  --muted:#9baac3;
-  --border:#263650;
-}
-* {box-sizing:border-box;margin:0;padding:0}
-body {
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  min-height:100vh;
-}
-button,input,textarea {font:inherit}
-button {cursor:pointer}
-.layout {display:flex;min-height:100vh}
-.sidebar {
-  width:245px;background:#0b1323;
-  border-right:1px solid var(--border);
-  padding:22px 16px;display:flex;flex-direction:column;
-  position:fixed;inset:0 auto 0 0;z-index:5;
-}
-.brand {display:flex;align-items:center;gap:11px;margin-bottom:32px}
-.logo {
-  width:43px;height:43px;border-radius:14px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,#1675ff,#9655ff);
-  font-weight:900;font-size:17px;
-  box-shadow:0 0 22px #397dff55;
-}
-.brand-name {font-size:17px;font-weight:800}
-.brand-name span {color:#65a2ff}
-.section-label {
-  color:#71829e;font-size:10px;font-weight:bold;
-  letter-spacing:1.5px;margin:15px 9px 10px;
-}
-.nav-btn {
-  width:100%;border:0;background:transparent;color:#aebbd0;
-  padding:12px 11px;border-radius:10px;text-align:left;
-  margin:3px 0;font-size:13px;display:flex;gap:11px;
-}
-.nav-btn:hover,.nav-btn.active {
-  background:linear-gradient(90deg,#1769ff30,#8757ff20);
-  color:white;
-}
-.sidebar-bottom {margin-top:auto}
-.profile {
-  display:flex;align-items:center;gap:10px;
-  padding:13px 5px;border-top:1px solid var(--border);
-}
-.profile .logo {width:38px;height:38px;border-radius:50%}
-.profile small {color:var(--muted)}
-.main {margin-left:245px;width:calc(100% - 245px);padding:25px 30px}
-.topbar {
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;margin-bottom:35px;
-}
-.top-title {font-size:13px;color:var(--muted)}
-.top-right {display:flex;align-items:center;gap:12px}
-.avatar {
-  width:40px;height:40px;border-radius:50%;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,#1769ff,#8655ff);
-  border:2px solid #9bbcff;font-weight:900;
-}
-.hero {
-  border:1px solid #31518a;border-radius:22px;padding:32px;
-  background:radial-gradient(ellipse at 90% 10%,#5635a844,transparent 45%),
-  linear-gradient(120deg,#10264a,#11182c 65%,#211747);
-  margin-bottom:30px;overflow:hidden;
-}
-.eyebrow {color:#82b5ff;font-size:12px;font-weight:bold;letter-spacing:2px}
-.hero h1 {font-size:clamp(27px,4vw,42px);margin:15px 0 12px}
-.gradient {
-  background:linear-gradient(90deg,#61b0ff,#a58aff);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.hero p {color:#b4c4dd;line-height:1.7;max-width:600px;font-size:14px}
-.hero-actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-.primary,.secondary {
-  border:0;border-radius:10px;padding:12px 17px;
-  font-weight:bold;font-size:13px;
-}
-.primary {background:linear-gradient(110deg,#247cff,#8255f5);color:white}
-.secondary {background:#ffffff12;color:white;border:1px solid #ffffff25}
-.section-head {
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;margin:28px 0 16px;
-}
-.section-head h2 {font-size:20px}
-.section-head p {color:var(--muted);font-size:12px;margin-top:5px}
-.tools-grid {
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
-}
-.tool-card {
-  border:1px solid var(--border);background:var(--panel);
-  border-radius:16px;overflow:hidden;cursor:pointer;
-  transition:.2s;min-width:0;
-}
-.tool-card:hover {transform:translateY(-4px);border-color:#548eff}
-.tool-image {height:125px;background-size:cover;background-position:center;position:relative}
-.tool-image:after {
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(0deg,#101a2d,transparent 80%);
-}
-.tool-content {padding:15px}
-.tool-content h3 {font-size:14px;margin-bottom:7px}
-.tool-content p {color:var(--muted);font-size:11px;line-height:1.5;min-height:34px}
-.tool-open {color:#75aaff;font-size:11px;margin-top:13px;display:block}
-.workspace {
-  display:none;border:1px solid var(--border);
-  background:var(--panel);border-radius:18px;padding:22px;
-  margin-top:20px;
-}
-.workspace.show {display:block}
-.workspace h2 {font-size:21px;margin-bottom:8px}
-.workspace p {color:var(--muted);font-size:13px;line-height:1.6;margin-bottom:16px}
-.workspace textarea,.workspace input {
-  width:100%;background:#091222;border:1px solid var(--border);
-  color:white;border-radius:10px;padding:14px;outline:none;
-  margin:8px 0 12px;
-}
-.workspace textarea {min-height:125px;resize:vertical}
-.output {
-  white-space:pre-wrap;background:#091222;border:1px solid var(--border);
-  border-radius:10px;padding:14px;margin-top:14px;
-  color:#c7d7f1;font-size:13px;line-height:1.6;min-height:45px;
-}
-.chat-box {display:flex;gap:9px}
-.chat-box input {margin:0}
-.chat-box button {white-space:nowrap}
-.feature-row {
-  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px
-}
-.feature {
-  background:var(--panel);border:1px solid var(--border);
-  padding:17px;border-radius:13px;
-}
-.feature h3 {font-size:13px;margin-bottom:7px}
-.feature p {font-size:11px;color:var(--muted);line-height:1.5}
-.footer {text-align:center;color:#71829e;font-size:11px;padding:35px 0}
-.mobile-menu {display:none}
-@media(max-width:1050px) {
-  .tools-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:700px) {
-  .sidebar {width:250px;transform:translateX(-100%);transition:.25s}
-  .sidebar.open {transform:translateX(0)}
-  .main {margin-left:0;width:100%;padding:18px 15px}
-  .mobile-menu {display:block;background:#14213a;color:white;border:1px solid var(--border);padding:9px 12px;border-radius:8px}
-  .topbar {margin-bottom:23px}
-  .hero {padding:23px 18px}
-  .tools-grid {gap:10px}
-  .tool-image {height:100px}
-  .tool-content {padding:11px}
-  .tool-content h3 {font-size:12px}
-  .tool-content p {font-size:10px}
-  .feature-row {grid-template-columns:1fr}
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#080b14;color:#fff;min-height:100vh}
+header{height:70px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #20283a;background:#0c1120;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:bold}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#287cff,#9c4dff);display:grid;place-items:center;font-weight:900}
+.menu{color:#aab6d0;font-size:13px}
+main{max-width:1200px;margin:auto;padding:30px 20px}
+.hero{padding:30px 0 35px}
+.hero h1{font-size:clamp(29px,5vw,46px);margin-bottom:12px}
+.hero h1 span{background:linear-gradient(90deg,#45a1ff,#b66cff);background-clip:text;color:transparent}
+.hero p{color:#a5afc4;line-height:1.7;max-width:650px}
+.section-title{font-size:21px;margin:15px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.tool-card{background:#111827;border:1px solid #26334a;border-radius:17px;overflow:hidden;cursor:pointer;transition:.2s}
+.tool-card:hover{transform:translateY(-4px);border-color:#568bff}
+.tool-image{height:145px;background-size:cover;background-position:center}
+.tool-content{padding:17px}
+.tool-content h3{font-size:17px;margin-bottom:9px}
+.tool-content p{font-size:13px;color:#a5b0c5;line-height:1.5;min-height:39px}
+.tool-open{display:inline-block;color:#70aaff;font-size:13px;margin-top:14px}
+.workspace{display:none;margin-top:30px;background:#111827;border:1px solid #293750;border-radius:18px;padding:22px}
+.workspace h2{margin-bottom:12px}
+.workspace p{color:#aab6ca;line-height:1.6}
+.workspace textarea{width:100%;min-height:120px;margin-top:18px;background:#080e1b;border:1px solid #33435e;border-radius:10px;padding:13px;color:white;font:inherit;resize:vertical}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+button{border:0;border-radius:9px;padding:11px 17px;background:#367dff;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#27344a}
+.tools-bottom{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:30px}
+.small-card{background:#111827;border:1px solid #26334a;border-radius:12px;padding:17px;cursor:pointer}
+.small-card p{font-size:12px;color:#a5b0c5;margin-top:7px}
+footer{text-align:center;padding:35px 15px;color:#75829c;font-size:12px}
+@media(max-width:500px){header{padding:0 14px}.menu{font-size:11px}main{padding:22px 14px}.hero{padding-top:20px}.tool-image{height:155px}}
 </style>
 </head>
-
 <body>
-<div class="layout">
 
-<aside class="sidebar" id="sidebar">
-  <div class="brand">
-    <div class="logo">CM</div>
-    <div class="brand-name">CreatorMind <span>AI</span></div>
+<header>
+ <div class="brand"><div class="logo">CM</div>CreatorMind AI</div>
+ <div class="menu">AI WORKSPACE · <span style="color:#70aaff">BETA</span></div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>One Mind. <span>Unlimited Creation.</span></h1>
+  <p>Your all-in-one AI workspace to chat, create images, make videos, build websites, research businesses and automate your work.</p>
+ </section>
+
+ <h2 class="section-title">AI Creative Studio</h2>
+
+ <section class="grid">
+
+  <div class="tool-card" onclick="openTool('AI Chat Assistant')">
+   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900')"></div>
+   <div class="tool-content"><h3>AI Chat Assistant</h3><p>Ask questions, learn, brainstorm and solve problems.</p><span class="tool-open">Open Assistant →</span></div>
   </div>
 
-  <div class="section-label">MAIN MENU</div>
-  <button class="nav-btn active" onclick="showHome()">⌂ &nbsp; Dashboard</button>
-  <button class="nav-btn" onclick="openTool('AI Chat Assistant')">✦ &nbsp; AI Chat</button>
-  <button class="nav-btn" onclick="openTool('Project Workspace')">▣ &nbsp; Projects</button>
-  <button class="nav-btn" onclick="openTool('File Manager')">▤ &nbsp; File Manager</button>
-
-  <div class="section-label">AI PLATFORMS</div>
-  <button class="nav-btn" onclick="openTool('Image Studio')">▧ &nbsp; Image Studio</button>
-  <button class="nav-btn" onclick="openTool('Video Studio')">▷ &nbsp; Video Studio</button>
-  <button class="nav-btn" onclick="openTool('Writing Studio')">✎ &nbsp; Writing Studio</button>
-  <button class="nav-btn" onclick="openTool('Coding Assistant')">⌘ &nbsp; Coding Assistant</button>
-  <button class="nav-btn" onclick="openTool('Business Research')">▥ &nbsp; Business Research</button>
-  <button class="nav-btn" onclick="openTool('AI Automation')">⚙ &nbsp; AI Automation</button>
-  <button class="nav-btn" onclick="openTool('Website Builder')">▣ &nbsp; Website Builder</button>
-
-  <div class="sidebar-bottom">
-    <button class="nav-btn" onclick="openTool('Settings')">⚙ &nbsp; Settings</button>
-    <button class="nav-btn" onclick="openTool('Language Selection')">◎ &nbsp; Language</button>
-    <div class="profile">
-      <div class="logo">CM</div>
-      <div><strong>CreatorMind AI</strong><br><small>Brand Workspace</small></div>
-    </div>
+  <div class="tool-card" onclick="openTool('Image Studio')">
+   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=900&auto=format&fit=crop&q=85')"></div>
+   <div class="tool-content"><h3>Image Studio</h3><p>Create visual concepts, artwork and stunning images.</p><span class="tool-open">Open Studio →</span></div>
   </div>
-</aside>
 
-<main class="main">
-  <header class="topbar">
-    <div style="display:flex;align-items:center;gap:12px">
-      <button class="mobile-menu" onclick="toggleMenu()">☰</button>
-      <div class="top-title">CreatorMind AI / Workspace</div>
-    </div>
-    <div class="top-right">
-      <span style="font-size:12px;color:#9baac3">AI Workspace</span>
-      <div class="avatar">CM</div>
-    </div>
-  </header>
+  <div class="tool-card" onclick="openTool('Video Studio')">
+   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900')"></div>
+   <div class="tool-content"><h3>Video Studio</h3><p>Plan video concepts, scripts and creative projects.</p><span class="tool-open">Open Studio →</span></div>
+  </div>
 
-  <section id="home">
-    <div class="hero">
-      <div class="eyebrow">YOUR ALL-IN-ONE AI WORKSPACE</div>
-      <h1>Think Bigger.<br><span class="gradient">Create Smarter with AI.</span></h1>
-      <p>One intelligent workspace for conversations, images, videos, coding, business research, automation and website creation.</p>
-      <div class="hero-actions">
-        <button class="primary" onclick="openTool('AI Chat Assistant')">Start AI Chat →</button>
-        <button class="secondary" onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore Platforms</button>
-      </div>
-    </div>
+  <div class="tool-card" onclick="openTool('Writing Studio')">
+   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900')"></div>
+   <div class="tool-content"><h3>Writing Studio</h3><p>Write articles, stories, emails and professional content.</p><span class="tool-open">Start Writing →</span></div>
+  </div>
 
-    <div class="section-head" id="tools">
-      <div><h2>Explore AI Platforms</h2><p>Eight powerful creative tools in one workspace.</p></div>
-    </div>
+  <div class="tool-card" onclick="openTool('Coding Assistant')">
+   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900')"></div>
+   <div class="tool-content"><h3>Coding Assistant</h3><p>Explore code, debug errors and develop applications.</p><span class="tool-open">Open Coding →</span></div>
+  </div>
 
-    <div class="tools-grid">
-      <div class="tool-card" onclick="openTool('AI Chat Assistant')">
-        <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700')"></div>
-        <div class="tool-content"><h3>AI Chat Assistant</h3><p>Ask questions, learn, research and solve problems.</p><span class="tool-open">Open Assistant →</span></div>
-      </div>
-      <div class="tool-card" onclick="openTool('Image Studio')">
-        <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1686191128892-3b6f6f2b7c91?w=700')"></div>
-        <div class="tool-content"><h3>Image Studio</h3><p>Explore creative AI image generation.</p><span class="tool-open">Open Studio →</span></div>
-      </div>
-      <div class="tool-card" onclick="openTool('Video Studio')">
-        <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=700')"></div>
-        <div class="tool-content"><h3>Video Studio</h3><p>Plan and create AI video projects.</p><span class="tool-open">Open Studio →</span></div>
-      </div>
-      <div class="tool-card" onclick="openTool('Writing Studio')">
-        <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700')"></div>
-        <div class="tool-content"><h3>Writing Studio</h3><p>Create articles, stories and professional content.</p><span class="tool-open">Open Studio →</span></div>
-      </div>
-      <div class="tool-card" onclick="openTool('Coding Assistant')">
-        <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700')"></div>
-        <div class="tool-content"><h3>Coding Assistant</h3><p>Build, understand and improve code.</p><span class="tool-open">Open Coding →</span></div>
-      </div>
-      <div class="tool-card" onclick="openTool('Business Research')">
-        <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700')"></div>
-        <div class="tool-content"><h3>Business Research</h3><p>Research businesses and organize public information.</p><span class="tool-open">Explore Business →</span></div>
-      </div>
-      <div class="tool-card" onclick="openTool('AI Automation')">
-        <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=700')"></div>
-        <div class="tool-content"><h3>AI Automation</h3><p>Plan repeatable workflows and smart tasks.</p><span class="tool-open">Open Automation →</span></div>
-      </div>
-      <div class="tool-card" onclick="openTool('Website Builder')">
-        <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=700')"></div>
-        <div class="tool-content"><h3>Website Builder</h3><p>Plan and design websites from your ideas.</p><span class="tool-open">Build Website →</span></div>
-      </div>
-    </div>
+  <div class="tool-card" onclick="openTool('Business Research')">
+   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900')"></div>
+   <div class="tool-content"><h3>Business Research</h3><p>Research businesses, products and market opportunities.</p><span class="tool-open">Research Now →</span></div>
+  </div>
 
-    <div class="feature-row">
-      <div class="feature"><h3>✦ One AI Workspace</h3><p>Access your creative tools from one organized dashboard.</p></div>
-      <div class="feature"><h3>▣ Project Workspace</h3><p>Keep project ideas and work organized.</p></div>
-      <div class="feature"><h3>⌘ Smart AI Agent</h3><p>Plan, create, preview and improve with user approval.</p></div>
-    </div>
-  </section>
+  <div class="tool-card" onclick="openTool('AI Automation')">
+   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=900')"></div>
+   <div class="tool-content"><h3>AI Automation</h3><p>Plan workflows and simplify repetitive tasks.</p><span class="tool-open">Open Automation →</span></div>
+  </div>
 
-  <section class="workspace" id="workspace">
-    <button class="secondary" onclick="showHome()">← Back to Dashboard</button>
-    <h2 id="toolTitle" style="margin-top:22px">AI Workspace</h2>
-    <p id="toolDescription">Choose a task to get started.</p>
-    <div id="toolFields">
-      <textarea id="userPrompt" placeholder="Describe what you want to create or ask..."></textarea>
-      <button class="primary" onclick="runDemo()">Continue →</button>
-    </div>
-    <div class="output" id="output">Your workspace is ready. Enter your idea above to begin.</div>
-  </section>
+  <div class="tool-card" onclick="openTool('Website Builder')">
+   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1547658719-da2b51169166?w=900')"></div>
+   <div class="tool-content"><h3>Website Builder</h3><p>Plan and create modern websites for your ideas.</p><span class="tool-open">Build Website →</span></div>
+  </div>
 
-  <div class="footer">© 2026 CreatorMind AI · Think Bigger. Create Smarter.</div>
+ </section>
+
+ <section id="workspace" class="workspace">
+  <h2 id="toolTitle">Workspace</h2>
+  <p id="toolDescription">Your creative workspace is ready.</p>
+  <textarea id="userPrompt" placeholder="Describe what you want to create..."></textarea>
+  <div class="actions">
+   <button onclick="submitPrompt()">Submit Request</button>
+   <button class="secondary" onclick="closeTool()">Close</button>
+  </div>
+  <p id="response" style="margin-top:15px"></p>
+ </section>
+
+ <h2 class="section-title" style="margin-top:35px">Your Workspace</h2>
+ <section class="tools-bottom">
+  <div class="small-card" onclick="openTool('Project Workspace')"><strong>Project Workspace</strong><p>Organize your projects</p></div>
+  <div class="small-card" onclick="openTool('File Manager')"><strong>File Manager</strong><p>Manage your files</p></div>
+  <div class="small-card" onclick="openTool('Settings')"><strong>Settings</strong><p>Customize your workspace</p></div>
+  <div class="small-card" onclick="openTool('Language Selection')"><strong>Languages</strong><p>Language preferences</p></div>
+ </section>
 </main>
-</div>
+
+<footer>© 2026 CreatorMind AI · One Mind. Unlimited Creation.</footer>
 
 <script>
-const descriptions = {
- "AI Chat Assistant":"Ask questions, explore ideas, learn and work with an AI assistant.",
- "Image Studio":"Describe the image you want to create and prepare your image project.",
- "Video Studio":"Plan your video concept, scenes, style and script.",
- "Writing Studio":"Create articles, descriptions, stories and professional writing.",
- "Coding Assistant":"Describe your coding task, debug ideas and organize development work.",
- "Business Research":"Enter a public business link or name to prepare a business research brief.",
- "AI Automation":"Describe a repetitive task and plan an automation workflow.",
- "Website Builder":"Describe your website idea, audience and preferred design.",
- "Project Workspace":"Organize your ideas and project plans.",
- "File Manager":"Your file workspace will be connected in a future version.",
- "Settings":"Workspace settings will be available here.",
- "Language Selection":"Language preferences will be available here."
-};
-
-function toggleMenu(){
- document.getElementById("sidebar").classList.toggle("open");
-}
-
-function showHome(){
- document.getElementById("home").style.display="block";
- document.getElementById("workspace").classList.remove("show");
- document.getElementById("sidebar").classList.remove("open");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-
 function openTool(name){
- document.getElementById("home").style.display="none";
- document.getElementById("workspace").classList.add("show");
- document.getElementById("toolTitle").textContent=name;
- document.getElementById("toolDescription").textContent=descriptions[name] || "Your workspace is ready.";
- document.getElementById("output").textContent="Your "+name+" workspace is ready. Describe what you want to do.";
- document.getElementById("userPrompt").value="";
- document.getElementById("sidebar").classList.remove("open");
- window.scrollTo({top:0,behavior:"smooth"});
+ document.getElementById('workspace').style.display='block';
+ document.getElementById('toolTitle').textContent=name;
+ document.getElementById('toolDescription').textContent='Welcome to '+name+'. Describe what you want to do below.';
+ document.getElementById('response').textContent='';
+ document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
 }
-
-function runDemo(){
- const prompt=document.getElementById("userPrompt").value.trim();
- const name=document.getElementById("toolTitle").textContent;
+function closeTool(){
+ document.getElementById('workspace').style.display='none';
+}
+function submitPrompt(){
+ const prompt=document.getElementById('userPrompt').value.trim();
+ const tool=document.getElementById('toolTitle').textContent;
  if(!prompt){
-  document.getElementById("output").textContent="Please enter your idea or question first.";
+  document.getElementById('response').textContent='Please enter your request first.';
   return;
  }
- document.getElementById("output").textContent=
- "Your request has been added to the "+name+" workspace.\n\n"+
- "Your input:\n"+prompt+
- "\n\nThis is currently a frontend prototype. Connect a secure AI backend to generate real AI responses and outputs.";
+ document.getElementById('response').textContent='Your request has been entered in the '+tool+' demo workspace. Connect an AI backend to process it.';
 }
 </script>
+
 </body>
 </html>
