@@ -5,143 +5,693 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CreatorMind AI</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#080b14;color:#fff;min-height:100vh}
-header{height:70px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #20283a;background:#0c1120;position:sticky;top:0;z-index:5}
-.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:bold}
-.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#287cff,#9c4dff);display:grid;place-items:center;font-weight:900}
-.menu{color:#aab6d0;font-size:13px}
-main{max-width:1200px;margin:auto;padding:30px 20px}
-.hero{padding:30px 0 35px}
-.hero h1{font-size:clamp(29px,5vw,46px);margin-bottom:12px}
-.hero h1 span{background:linear-gradient(90deg,#45a1ff,#b66cff);background-clip:text;color:transparent}
-.hero p{color:#a5afc4;line-height:1.7;max-width:650px}
-.section-title{font-size:21px;margin:15px 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.tool-card{background:#111827;border:1px solid #26334a;border-radius:17px;overflow:hidden;cursor:pointer;transition:.2s}
-.tool-card:hover{transform:translateY(-4px);border-color:#568bff}
-.tool-image{height:145px;background-size:cover;background-position:center}
-.tool-content{padding:17px}
-.tool-content h3{font-size:17px;margin-bottom:9px}
-.tool-content p{font-size:13px;color:#a5b0c5;line-height:1.5;min-height:39px}
-.tool-open{display:inline-block;color:#70aaff;font-size:13px;margin-top:14px}
-.workspace{display:none;margin-top:30px;background:#111827;border:1px solid #293750;border-radius:18px;padding:22px}
-.workspace h2{margin-bottom:12px}
-.workspace p{color:#aab6ca;line-height:1.6}
-.workspace textarea{width:100%;min-height:120px;margin-top:18px;background:#080e1b;border:1px solid #33435e;border-radius:10px;padding:13px;color:white;font:inherit;resize:vertical}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-button{border:0;border-radius:9px;padding:11px 17px;background:#367dff;color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#27344a}
-.tools-bottom{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:30px}
-.small-card{background:#111827;border:1px solid #26334a;border-radius:12px;padding:17px;cursor:pointer}
-.small-card p{font-size:12px;color:#a5b0c5;margin-top:7px}
-footer{text-align:center;padding:35px 15px;color:#75829c;font-size:12px}
-@media(max-width:500px){header{padding:0 14px}.menu{font-size:11px}main{padding:22px 14px}.hero{padding-top:20px}.tool-image{height:155px}}
+:root{
+ --bg:#080b16;
+ --panel:#11172a;
+ --text:#fff;
+ --muted:#a4abc0;
+ --purple:#8878ff;
+}
+body{
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+header{
+ padding:20px 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #ffffff17;
+ background:#090d1b;
+ position:sticky;
+ top:0;
+ z-index:20;
+}
+.logo{font-size:25px;font-weight:800}
+.logo span{color:var(--purple)}
+nav{display:flex;gap:22px}
+nav a{
+ color:#c4c9d8;
+ text-decoration:none;
+ font-size:14px;
+}
+nav a:hover{color:#a99cff}
+.hero{
+ text-align:center;
+ padding:80px 6% 60px;
+}
+.tag{
+ display:inline-block;
+ padding:9px 17px;
+ border:1px solid #6556c9;
+ border-radius:30px;
+ color:#b7adff;
+ font-size:12px;
+}
+.hero h1{
+ font-size:clamp(38px,7vw,65px);
+ line-height:1.15;
+ margin:25px 0 18px;
+}
+.gradient{
+ background:linear-gradient(90deg,#a08aff,#43c8ff);
+ -webkit-background-clip:text;
+ color:transparent;
+}
+.hero p{
+ max-width:660px;
+ margin:auto;
+ color:var(--muted);
+ line-height:1.8;
+}
+.section{padding:25px 7% 65px}
+.section h2{font-size:29px;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:28px}
+
+/* AI PLATFORM CARDS */
+.tools{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:22px;
+}
+.tool{
+ background:var(--panel);
+ border:1px solid #ffffff18;
+ border-radius:17px;
+ overflow:hidden;
+ cursor:pointer;
+ transition:.3s;
+}
+.tool:hover{
+ transform:translateY(-5px);
+ border-color:var(--purple);
+ box-shadow:0 12px 35px #6655ff22;
+}
+.tool img{
+ width:100%;
+ height:160px;
+ object-fit:cover;
+ display:block;
+}
+.tool-info{padding:18px}
+.tool-info h3{font-size:18px;margin-bottom:9px}
+.tool-info p{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.7;
+}
+.open{
+ margin-top:14px;
+ color:#a99cff;
+ font-size:13px;
+ font-weight:bold;
+}
+
+/* WORKSPACE: TWO CARDS PER ROW */
+.workspace-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+}
+.workspace-card{
+ min-width:0;
+ padding:23px;
+ background:linear-gradient(145deg,#151d35,#101526);
+ border:1px solid #ffffff1c;
+ border-radius:15px;
+ cursor:pointer;
+ transition:.25s;
+}
+.workspace-card:hover{
+ border-color:#8878ff;
+ transform:translateY(-4px);
+}
+.workspace-card .symbol{
+ font-size:27px;
+ margin-bottom:15px;
+}
+.workspace-card h3{
+ font-size:17px;
+ margin-bottom:9px;
+}
+.workspace-card p{
+ font-size:13px;
+ color:var(--muted);
+ line-height:1.6;
+}
+.workspace-card .open{display:block}
+
+/* INDIVIDUAL PLATFORM PAGES */
+.page{
+ display:none;
+ min-height:80vh;
+ padding:28px 7% 65px;
+}
+.page.active{display:block}
+.home.hidden{display:none}
+.back{
+ padding:12px 18px;
+ background:#171d32;
+ color:white;
+ border:1px solid #ffffff25;
+ border-radius:9px;
+ cursor:pointer;
+ margin-bottom:25px;
+}
+.back:hover{border-color:var(--purple)}
+.page-hero{
+ height:280px;
+ background-position:center;
+ background-size:cover;
+ border-radius:18px;
+ position:relative;
+ overflow:hidden;
+ display:flex;
+ align-items:end;
+ padding:30px;
+ margin-bottom:25px;
+}
+.page-hero:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,#080b16 0%,#080b1640 100%);
+}
+.page-hero-content{
+ position:relative;
+ z-index:1;
+}
+.page-hero h1{
+ font-size:clamp(28px,5vw,42px);
+ margin-bottom:10px;
+}
+.page-hero p{
+ color:#d1d7e8;
+ line-height:1.6;
+}
+.workspace{
+ max-width:850px;
+ background:var(--panel);
+ border:1px solid #ffffff19;
+ border-radius:17px;
+ padding:24px;
+}
+.workspace h2{margin-bottom:10px}
+.hint{
+ color:var(--muted);
+ font-size:13px;
+ margin-bottom:18px;
+}
+textarea,select,input[type=text]{
+ width:100%;
+ padding:14px;
+ background:#080d1b;
+ color:white;
+ border:1px solid #303952;
+ border-radius:10px;
+ margin-bottom:14px;
+ font:inherit;
+}
+textarea{min-height:125px;resize:vertical}
+select option{background:#11172a;color:white}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+ padding:12px 20px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(90deg,#7866f5,#399ce9);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+.btn.secondary{background:#242c43}
+.notice{
+ display:none;
+ margin-top:18px;
+ padding:15px;
+ background:#1b2941;
+ color:#d3dcf5;
+ border-radius:10px;
+ font-size:14px;
+ line-height:1.7;
+}
+#sharedPanel{display:none;margin-top:25px}
+#sharedPanel.active{display:block}
+#sharedContent label{
+ display:block;
+ color:#cbd2e5;
+ font-size:13px;
+ margin:8px 0;
+}
+footer{
+ text-align:center;
+ padding:30px;
+ border-top:1px solid #ffffff15;
+ color:#8991a7;
+ font-size:13px;
+}
+@media(max-width:600px){
+ header{padding:17px 5%}
+ nav{gap:12px}
+ nav a{font-size:12px}
+ .hero{padding:58px 5% 42px}
+ .section{padding:20px 5% 50px}
+ .page{padding:20px 5% 45px}
+ .page-hero{height:220px;padding:20px}
+ .workspace{padding:18px}
+ .workspace-card{padding:15px}
+ .workspace-card h3{font-size:14px}
+ .workspace-card p{font-size:12px}
+ .workspace-card .symbol{font-size:23px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="brand"><div class="logo">CM</div>CreatorMind AI</div>
- <div class="menu">AI WORKSPACE · <span style="color:#70aaff">BETA</span></div>
+ <div class="logo">Creator<span>Mind</span> AI</div>
+ <nav>
+  <a href="#home" onclick="goHome()">Home</a>
+  <a href="#tools" onclick="goHome()">Platforms</a>
+  <a href="#workspace" onclick="goHome()">Workspace</a>
+ </nav>
 </header>
 
-<main>
- <section class="hero">
-  <h1>One Mind. <span>Unlimited Creation.</span></h1>
-  <p>Your all-in-one AI workspace to chat, create images, make videos, build websites, research businesses and automate your work.</p>
- </section>
+<!-- HOMEPAGE -->
+<main class="home" id="home">
 
- <h2 class="section-title">AI Creative Studio</h2>
+<section class="hero">
+ <div class="tag">✦ ALL-IN-ONE AI WORKSPACE</div>
+ <h1>One Platform.<br>
+ <span class="gradient">Unlimited Possibilities.</span></h1>
+ <p>
+ Welcome to CreatorMind AI. Discover intelligent tools for creativity,
+ productivity, business, coding and website creation — all in one
+ powerful workspace.
+ </p>
+</section>
 
- <section class="grid">
+<!-- EIGHT AI PLATFORMS -->
+<section class="section" id="tools">
+ <h2>Explore AI Platforms</h2>
+ <p class="sub">Choose your platform and bring your ideas to life.</p>
 
-  <div class="tool-card" onclick="openTool('AI Chat Assistant')">
-   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900')"></div>
-   <div class="tool-content"><h3>AI Chat Assistant</h3><p>Ask questions, learn, brainstorm and solve problems.</p><span class="tool-open">Open Assistant →</span></div>
+ <div class="tools">
+
+  <div class="tool" onclick="openPage('chat')">
+   <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200" alt="AI Chat Assistant">
+   <div class="tool-info">
+    <h3>AI Chat Assistant</h3>
+    <p>Ask questions, explore ideas and get help with everyday tasks.</p>
+    <div class="open">Open Platform →</div>
+   </div>
   </div>
 
-  <div class="tool-card" onclick="openTool('Image Studio')">
-   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=900&auto=format&fit=crop&q=85')"></div>
-   <div class="tool-content"><h3>Image Studio</h3><p>Create visual concepts, artwork and stunning images.</p><span class="tool-open">Open Studio →</span></div>
+  <div class="tool" onclick="openPage('image')">
+   <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=1200" alt="Image Studio">
+   <div class="tool-info">
+    <h3>Image Studio</h3>
+    <p>Create visual concepts, artwork and stunning images.</p>
+    <div class="open">Open Studio →</div>
+   </div>
   </div>
 
-  <div class="tool-card" onclick="openTool('Video Studio')">
-   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1485846234645-a62644f84728?w=900')"></div>
-   <div class="tool-content"><h3>Video Studio</h3><p>Plan video concepts, scripts and creative projects.</p><span class="tool-open">Open Studio →</span></div>
+  <div class="tool" onclick="openPage('video')">
+   <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200" alt="Video Production Studio">
+   <div class="tool-info">
+    <h3>Video Studio</h3>
+    <p>Develop video concepts, scripts and cinematic scenes.</p>
+    <div class="open">Open Platform →</div>
+   </div>
   </div>
 
-  <div class="tool-card" onclick="openTool('Writing Studio')">
-   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900')"></div>
-   <div class="tool-content"><h3>Writing Studio</h3><p>Write articles, stories, emails and professional content.</p><span class="tool-open">Start Writing →</span></div>
+  <div class="tool" onclick="openPage('writing')">
+   <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200" alt="Writing Studio">
+   <div class="tool-info">
+    <h3>Writing Studio</h3>
+    <p>Create articles, stories, captions and professional content.</p>
+    <div class="open">Open Platform →</div>
+   </div>
   </div>
 
-  <div class="tool-card" onclick="openTool('Coding Assistant')">
-   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900')"></div>
-   <div class="tool-content"><h3>Coding Assistant</h3><p>Explore code, debug errors and develop applications.</p><span class="tool-open">Open Coding →</span></div>
+  <div class="tool" onclick="openPage('coding')">
+   <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200" alt="Coding Assistant">
+   <div class="tool-info">
+    <h3>Coding Assistant</h3>
+    <p>Learn programming and develop software ideas.</p>
+    <div class="open">Open Platform →</div>
+   </div>
   </div>
 
-  <div class="tool-card" onclick="openTool('Business Research')">
-   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=900')"></div>
-   <div class="tool-content"><h3>Business Research</h3><p>Research businesses, products and market opportunities.</p><span class="tool-open">Research Now →</span></div>
+  <div class="tool" onclick="openPage('business')">
+   <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200" alt="Business Research">
+   <div class="tool-info">
+    <h3>Business Research</h3>
+    <p>Explore businesses, markets, services and opportunities.</p>
+    <div class="open">Open Platform →</div>
+   </div>
   </div>
 
-  <div class="tool-card" onclick="openTool('AI Automation')">
-   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?w=900')"></div>
-   <div class="tool-content"><h3>AI Automation</h3><p>Plan workflows and simplify repetitive tasks.</p><span class="tool-open">Open Automation →</span></div>
+  <div class="tool" onclick="openPage('automation')">
+   <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200" alt="AI Automation Technology">
+   <div class="tool-info">
+    <h3>AI Automation</h3>
+    <p>Plan intelligent workflows and simplify repetitive tasks.</p>
+    <div class="open">Open Platform →</div>
+   </div>
   </div>
 
-  <div class="tool-card" onclick="openTool('Website Builder')">
-   <div class="tool-image" style="background-image:url('https://images.unsplash.com/photo-1547658719-da2b51169166?w=900')"></div>
-   <div class="tool-content"><h3>Website Builder</h3><p>Plan and create modern websites for your ideas.</p><span class="tool-open">Build Website →</span></div>
+  <div class="tool" onclick="openPage('website')">
+   <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1200" alt="Website Builder">
+   <div class="tool-info">
+    <h3>Website Builder</h3>
+    <p>Plan and create modern websites for projects and businesses.</p>
+    <div class="open">Open Platform →</div>
+   </div>
   </div>
 
- </section>
+ </div>
+</section>
 
- <section id="workspace" class="workspace">
-  <h2 id="toolTitle">Workspace</h2>
-  <p id="toolDescription">Your creative workspace is ready.</p>
-  <textarea id="userPrompt" placeholder="Describe what you want to create..."></textarea>
+<!-- SHARED WORKSPACE -->
+<section class="section" id="workspace">
+ <h2>Your Workspace</h2>
+ <p class="sub">Manage your projects and customize your CreatorMind experience.</p>
+
+ <div class="workspace-grid">
+
+  <div class="workspace-card" onclick="openShared('projects')">
+   <div class="symbol">📁</div>
+   <h3>Project Workspace</h3>
+   <p>Organize your projects and creative work.</p>
+   <span class="open">Open Workspace →</span>
+  </div>
+
+  <div class="workspace-card" onclick="openShared('files')">
+   <div class="symbol">🗂️</div>
+   <h3>File Manager</h3>
+   <p>Manage your files and project resources.</p>
+   <span class="open">Manage Files →</span>
+  </div>
+
+  <div class="workspace-card" onclick="openShared('settings')">
+   <div class="symbol">⚙️</div>
+   <h3>Settings</h3>
+   <p>Customize your workspace preferences.</p>
+   <span class="open">Open Settings →</span>
+  </div>
+
+  <div class="workspace-card" onclick="openShared('languages')">
+   <div class="symbol">🌐</div>
+   <h3>Languages</h3>
+   <p>Choose your preferred language.</p>
+   <span class="open">Language Preferences →</span>
+  </div>
+
+ </div>
+
+ <div id="sharedPanel" class="workspace">
+  <h2 id="sharedTitle">Workspace</h2>
+  <p class="hint" id="sharedDescription"></p>
+  <div id="sharedContent"></div>
   <div class="actions">
-   <button onclick="submitPrompt()">Submit Request</button>
-   <button class="secondary" onclick="closeTool()">Close</button>
+   <button class="btn secondary" onclick="closeShared()">Close</button>
   </div>
-  <p id="response" style="margin-top:15px"></p>
- </section>
-
- <h2 class="section-title" style="margin-top:35px">Your Workspace</h2>
- <section class="tools-bottom">
-  <div class="small-card" onclick="openTool('Project Workspace')"><strong>Project Workspace</strong><p>Organize your projects</p></div>
-  <div class="small-card" onclick="openTool('File Manager')"><strong>File Manager</strong><p>Manage your files</p></div>
-  <div class="small-card" onclick="openTool('Settings')"><strong>Settings</strong><p>Customize your workspace</p></div>
-  <div class="small-card" onclick="openTool('Language Selection')"><strong>Languages</strong><p>Language preferences</p></div>
- </section>
+  <div class="notice" id="sharedNotice"></div>
+ </div>
+</section>
 </main>
 
-<footer>© 2026 CreatorMind AI · One Mind. Unlimited Creation.</footer>
+<!-- AI CHAT ASSISTANT PAGE -->
+<section class="page" id="page-chat">
+ <button class="back" onclick="goHome()">← Back to Home</button>
+ <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200')">
+  <div class="page-hero-content">
+   <h1>AI Chat Assistant</h1>
+   <p>Your intelligent space for questions, ideas and learning.</p>
+  </div>
+ </div>
+ <div class="workspace">
+  <h2>Start a Conversation</h2>
+  <p class="hint">Write your question or message below.</p>
+  <textarea id="chatInput" placeholder="Ask anything..."></textarea>
+  <div class="actions">
+   <button class="btn" onclick="demoAction('chatInput','chatNotice')">Send Message</button>
+   <button class="btn secondary" onclick="clearInput('chatInput','chatNotice')">Clear</button>
+  </div>
+  <div class="notice" id="chatNotice"></div>
+ </div>
+</section>
+
+<!-- IMAGE STUDIO PAGE -->
+<section class="page" id="page-image">
+ <button class="back" onclick="goHome()">← Back to Home</button>
+ <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1549490349-8643362247b5?w=1200')">
+  <div class="page-hero-content">
+   <h1>Image Studio</h1>
+   <p>Create visual concepts, artwork and stunning images.</p>
+  </div>
+ </div>
+ <div class="workspace">
+  <h2>Image Creator</h2>
+  <p class="hint">Describe the image you want to create.</p>
+  <textarea id="imageInput" placeholder="Describe your image idea..."></textarea>
+  <select id="imageStyle">
+   <option>Choose image style</option>
+   <option>Photorealistic</option>
+   <option>Digital Art</option>
+   <option>Cinematic</option>
+   <option>Minimalist</option>
+   <option>3D Render</option>
+  </select>
+  <div class="actions">
+   <button class="btn" onclick="demoAction('imageInput','imageNotice')">Create Image</button>
+   <button class="btn secondary" onclick="clearInput('imageInput','imageNotice')">Clear</button>
+  </div>
+  <div class="notice" id="imageNotice"></div>
+ </div>
+</section>
+
+<!-- VIDEO STUDIO PAGE -->
+<section class="page" id="page-video">
+ <button class="back" onclick="goHome()">← Back to Home</button>
+ <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=1200')">
+  <div class="page-hero-content">
+   <h1>Video Studio</h1>
+   <p>Build your next video idea with creative planning tools.</p>
+  </div>
+ </div>
+ <div class="workspace">
+  <h2>Video Idea Creator</h2>
+  <p class="hint">Describe your video concept.</p>
+  <textarea id="videoInput" placeholder="What kind of video do you want to make?"></textarea>
+  <select>
+   <option>Choose video style</option>
+   <option>Cinematic</option>
+   <option>Educational</option>
+   <option>Business</option>
+   <option>Social Media Short</option>
+  </select>
+  <div class="actions">
+   <button class="btn" onclick="demoAction('videoInput','videoNotice')">Create Video Plan</button>
+   <button class="btn secondary" onclick="clearInput('videoInput','videoNotice')">Clear</button>
+  </div>
+  <div class="notice" id="videoNotice"></div>
+ </div>
+</section>
+
+<!-- WRITING STUDIO PAGE -->
+<section class="page" id="page-writing">
+ <button class="back" onclick="goHome()">← Back to Home</button>
+ <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200')">
+  <div class="page-hero-content">
+   <h1>Writing Studio</h1>
+   <p>Create clear and engaging written content.</p>
+  </div>
+ </div>
+ <div class="workspace">
+  <h2>Writing Assistant</h2>
+  <p class="hint">What would you like to write?</p>
+  <textarea id="writingInput" placeholder="Enter your topic or writing instructions..."></textarea>
+  <select>
+   <option>Select content type</option>
+   <option>Article</option>
+   <option>Social Media Caption</option>
+   <option>Story</option>
+   <option>Professional Email</option>
+  </select>
+  <div class="actions">
+   <button class="btn" onclick="demoAction('writingInput','writingNotice')">Create Content</button>
+   <button class="btn secondary" onclick="clearInput('writingInput','writingNotice')">Clear</button>
+  </div>
+  <div class="notice" id="writingNotice"></div>
+ </div>
+</section>
+
+<!-- CODING ASSISTANT PAGE -->
+<section class="page" id="page-coding">
+ <button class="back" onclick="goHome()">← Back to Home</button>
+ <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200')">
+  <div class="page-hero-content">
+   <h1>Coding Assistant</h1>
+   <p>Your workspace for programming and development.</p>
+  </div>
+ </div>
+ <div class="workspace">
+  <h2>Code Workspace</h2>
+  <p class="hint">Describe your programming task.</p>
+  <textarea id="codingInput" placeholder="Explain what you want to build or fix..."></textarea>
+  <select>
+   <option>Select programming language</option>
+   <option>HTML</option>
+   <option>CSS</option>
+   <option>JavaScript</option>
+   <option>Python</option>
+  </select>
+  <div class="actions">
+   <button class="btn" onclick="demoAction('codingInput','codingNotice')">Generate Code Idea</button>
+   <button class="btn secondary" onclick="clearInput('codingInput','codingNotice')">Clear</button>
+  </div>
+  <div class="notice" id="codingNotice"></div>
+ </div>
+</section>
+
+<!-- BUSINESS RESEARCH PAGE -->
+<section class="page" id="page-business">
+ <button class="back" onclick="goHome()">← Back to Home</button>
+ <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200')">
+  <div class="page-hero-content">
+   <h1>Business Research</h1>
+   <p>Explore business information and organize your research.</p>
+  </div>
+ </div>
+ <div class="workspace">
+  <h2>Business Research Workspace</h2>
+  <p class="hint">Enter a business name, website or research topic.</p>
+  <textarea id="businessInput" placeholder="Enter business name, link or research topic..."></textarea>
+  <div class="actions">
+   <button class="btn" onclick="demoAction('businessInput','businessNotice')">Start Research</button>
+   <button class="btn secondary" onclick="clearInput('businessInput','businessNotice')">Clear</button>
+  </div>
+  <div class="notice" id="businessNotice"></div>
+ </div>
+</section>
+
+<!-- AI AUTOMATION PAGE -->
+<section class="page" id="page-automation">
+ <button class="back" onclick="goHome()">← Back to Home</button>
+ <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200')">
+  <div class="page-hero-content">
+   <h1>AI Automation</h1>
+   <p>Plan smarter workflows and organize repetitive tasks.</p>
+  </div>
+ </div>
+ <div class="workspace">
+  <h2>Automation Builder</h2>
+  <p class="hint">Describe a task or workflow you want to automate.</p>
+  <textarea id="automationInput" placeholder="Describe a workflow you want to automate..."></textarea>
+  <div class="actions">
+   <button class="btn" onclick="demoAction('automationInput','automationNotice')">Build Workflow Idea</button>
+   <button class="btn secondary" onclick="clearInput('automationInput','automationNotice')">Clear</button>
+  </div>
+  <div class="notice" id="automationNotice"></div>
+ </div>
+</section>
+
+<!-- WEBSITE BUILDER PAGE -->
+<section class="page" id="page-website">
+ <button class="back" onclick="goHome()">← Back to Home</button>
+ <div class="page-hero" style="background-image:url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=1200')">
+  <div class="page-hero-content">
+   <h1>Website Builder</h1>
+   <p>Plan a beautiful website for your business or project.</p>
+  </div>
+ </div>
+ <div class="workspace">
+  <h2>Website Project</h2>
+  <p class="hint">Tell us about the website you want to create.</p>
+  <textarea id="websiteInput" placeholder="Business name, website type, features and design ideas..."></textarea>
+  <select>
+   <option>Select website type</option>
+   <option>Business Website</option>
+   <option>Portfolio</option>
+   <option>Restaurant Website</option>
+   <option>Online Store</option>
+   <option>Landing Page</option>
+  </select>
+  <div class="actions">
+   <button class="btn" onclick="demoAction('websiteInput','websiteNotice')">Create Website Plan</button>
+   <button class="btn secondary" onclick="clearInput('websiteInput','websiteNotice')">Clear</button>
+  </div>
+  <div class="notice" id="websiteNotice"></div>
+ </div>
+</section>
+
+<footer>
+ © 2026 CreatorMind AI. All rights reserved.
+</footer>
 
 <script>
-function openTool(name){
- document.getElementById('workspace').style.display='block';
- document.getElementById('toolTitle').textContent=name;
- document.getElementById('toolDescription').textContent='Welcome to '+name+'. Describe what you want to do below.';
- document.getElementById('response').textContent='';
- document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
-}
-function closeTool(){
- document.getElementById('workspace').style.display='none';
-}
-function submitPrompt(){
- const prompt=document.getElementById('userPrompt').value.trim();
- const tool=document.getElementById('toolTitle').textContent;
- if(!prompt){
-  document.getElementById('response').textContent='Please enter your request first.';
-  return;
- }
- document.getElementById('response').textContent='Your request has been entered in the '+tool+' demo workspace. Connect an AI backend to process it.';
-}
-</script>
+/* OPEN INDIVIDUAL PLATFORM PAGE */
+function openPage(name){
+ document.getElementById('home').classList.add('hidden');
+ closeShared();
 
-</body>
-</html>
+ document.querySelectorAll('.page').forEach(function(page){
+  page.classList.remove('active');
+ });
+
+ const selectedPage=document.getElementById('page-'+name);
+
+ if(selectedPage){
+  selectedPage.classList.add('active');
+ }
+
+ history.pushState({page:name},'','#'+name);
+ window.scrollTo(0,0);
+}
+
+/* RETURN TO HOMEPAGE */
+function goHome(){
+ document.querySelectorAll('.page').forEach(function(page){
+  page.classList.remove('active');
+ });
+
+ document.getElementById('home').classList.remove('hidden');
+ closeShared();
+
+ history.pushState({page:'home'},'','#home');
+ window.scrollTo(0,0);
+}
+
+/* BROWSER BACK BUTTON */
+window.addEventListener('popstate',function(){
+ const name=location.hash.replace('#','');
+
+ document.querySelectorAll('.page').forEach(function(page){
+  page.classList.remove('active');
+ });
+
+ closeShared();
+
+ if(name && document.getElementById('page-'+name)){
+  document.getElementById('home').classList.add('hidden');
+  document.getElementById('page-'+name).classList.add('active');
+ }else{
+  document.getElementById('home').classList.remove('hidden');
+ }
+ window.scrollTo(0,0);
+});
+
+/* DEMO ACTION */
+function demoAction(inputId,noticeId){
+ const input=document.getElementById(inputId);
+ const notice=document.getElementById(noticeId);
+
+ if(!input.value.trim()){
+  notice.style.display='
